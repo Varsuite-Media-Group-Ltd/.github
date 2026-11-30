@@ -32,13 +32,20 @@
     "mariadb"
   ],
   "internalChecksFilter": "strict",
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "lockFileMaintenance": {
     "description": "Refreshes transitive packages (Composer has no transitive remediation). It ignores minimumReleaseAge, so it never merges itself: needs-review holds it for a person.",
     "enabled": true,
     "automerge": false,
-    "labels": ["dependencies", "needs-review"],
-    "schedule": ["* 8-16 1-7 * 1"]
+    "labels": [
+      "dependencies",
+      "needs-review"
+    ],
+    "schedule": [
+      "* 8-16 1-7 * 1"
+    ]
   },
   "minimumReleaseAge": "3 days",
   "npmrc": "allow-remote=all",
@@ -47,27 +54,71 @@
   "packageRules": [
     {
       "description": "Varsuite's own pipeline is referenced at @v1, a tag scripts/release.sh moves on each release. Pinning it to a commit would freeze a repository on an old pipeline, so Renovate leaves it alone.",
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["Varsuite-Media-Group-Ltd/github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "Varsuite-Media-Group-Ltd/github-actions"
+      ],
       "enabled": false
     },
     {
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
       "automerge": true
     },
     {
-      "description": "A major version can change behaviour the tests do not cover, and merging to main deploys. Majors open as PRs for a person to review and merge.",
-      "matchUpdateTypes": ["major"],
+      "description": "A major version can change behaviour the tests do not cover, and merging to main deploys. Majors open as one grouped PR per repository on the first Monday of each month, for a person to review and merge, instead of a PR a day.",
+      "matchUpdateTypes": [
+        "major"
+      ],
       "automerge": false,
-      "labels": ["dependencies", "major"]
+      "groupName": "major dependencies",
+      "groupSlug": "major",
+      "schedule": [
+        "* 8-16 1-7 * 1"
+      ],
+      "labels": [
+        "dependencies",
+        "major"
+      ]
     },
     {
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "description": "Node.js: long-term support (even-numbered) releases only. Odd releases are short-lived and only add PRs to review.",
+      "matchDatasources": [
+        "node-version",
+        "docker"
+      ],
+      "matchDepNames": [
+        "node"
+      ],
+      "allowedVersions": "/^\\d*[02468](\\.|$)/"
+    },
+    {
+      "description": "@types/node follows the Node.js version we run (long-term support only), not every new major.",
+      "matchPackageNames": [
+        "@types/node"
+      ],
+      "allowedVersions": "/^\\d*[02468](\\.|$)/"
+    },
+    {
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
       "automerge": true
     },
     {
-      "matchDepNames": ["php"],
+      "matchDepNames": [
+        "php"
+      ],
       "enabled": false
     },
     {
@@ -80,8 +131,12 @@
       "separateMajorMinor": false
     },
     {
-      "matchPackagePatterns": ["laravel/framework"],
-      "matchUpdateTypes": ["major"],
+      "matchPackagePatterns": [
+        "laravel/framework"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "enabled": false
     },
     {
@@ -122,15 +177,23 @@
   ],
   "platformAutomerge": true,
   "rangeStrategy": "update-lockfile",
-  "reviewers": ["team:development"],
+  "reviewers": [
+    "team:development"
+  ],
   "rollbackPrs": true,
-  "schedule": ["* 8-16 * * 1"],
+  "schedule": [
+    "* 8-16 * * 1"
+  ],
   "timezone": "Europe/London",
   "transitiveRemediation": true,
   "vulnerabilityAlerts": {
     "enabled": true,
-    "labels": ["security"],
-    "reviewers": ["team:development"],
+    "labels": [
+      "security"
+    ],
+    "reviewers": [
+      "team:development"
+    ],
     "schedule": "at any time",
     "transitiveRemediation": true
   }
