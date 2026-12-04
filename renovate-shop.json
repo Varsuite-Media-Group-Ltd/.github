@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Live shops: every dependency update opens as a draft pull request with needs-review and never merges itself, so a person reads it before it reaches a live checkout. A repository opts in by adding local>Varsuite-Media-Group-Ltd/.github:renovate-shop to its extends, after renovate-config.",
+  "packageRules": [
+    {
+      "description": "Comes after every rule in renovate-config, so it overrides their automerge for every update type, including rollbacks, replacements and range bumps. Majors are already held by renovate-config.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest",
+        "lockFileMaintenance",
+        "major",
+        "rollback",
+        "replacement",
+        "bump"
+      ],
+      "automerge": false,
+      "draftPR": true,
+      "addLabels": [
+        "needs-review"
+      ]
+    }
+  ]
+}
