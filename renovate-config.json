@@ -156,8 +156,10 @@
       "separateMajorMinor": false
     },
     {
+      "description": "vite-plus refuses to run unless its core is the exact version it was released with. The core is installed under the alias vite, so its real name (@voidzero-dev/vite-plus-core) has to be matched too or the two land in different pull requests and neither can pass.",
       "matchPackagePatterns": [
         "^vite",
+        "^@voidzero-dev/",
         "^laravel-vite-plugin",
         "^@vitejs/.*$",
         "^@vitest/.*$"
