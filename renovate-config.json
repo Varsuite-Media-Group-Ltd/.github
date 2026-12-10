@@ -63,6 +63,14 @@
       "enabled": false
     },
     {
+      "description": "varsuite/backup-client is private, so it is not on Packagist: lookups there fail with \"no-result\" and Renovate never offers an update. Look its versions up from the repository's tags instead. The lock file update itself already reads the repository through the git-tags host rule above.",
+      "matchPackageNames": [
+        "varsuite/backup-client"
+      ],
+      "overrideDatasource": "github-tags",
+      "overridePackageName": "Varsuite-Media-Group-Ltd/varsuite-backup-client"
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",
