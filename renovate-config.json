@@ -8,7 +8,6 @@
     "helpers:pinGitHubActionDigestsToSemver",
     "security:minimumReleaseAgeNpm",
     "security:openssf-scorecard",
-    ":automergePr",
     ":combinePatchMinorReleases",
     ":configMigration",
     ":prConcurrentLimit10",
@@ -17,6 +16,7 @@
     ":renovatePrefix",
     ":separateMultipleMajorReleases"
   ],
+  "automerge": false,
   "constraints": {
     "php": "8.5.*"
   },
@@ -63,14 +63,6 @@
       "enabled": false
     },
     {
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
       "description": "A major version can change behaviour the tests do not cover, and merging to main deploys. Majors open as one grouped PR per repository on the first Monday of each month, for a person to review and merge, instead of a PR a day.",
       "matchUpdateTypes": [
         "major"
@@ -103,17 +95,6 @@
         "@types/node"
       ],
       "allowedVersions": "/^\\d*[02468](\\.|$)/"
-    },
-    {
-      "matchDepTypes": [
-        "devDependencies"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
     },
     {
       "matchDepNames": [
@@ -177,7 +158,7 @@
       "separateMajorMinor": false
     }
   ],
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "rangeStrategy": "update-lockfile",
   "reviewers": [
     "team:development"
